@@ -385,9 +385,11 @@ article a.leer, article .resultado a { text-decoration: none; border-bottom: 1px
         </div>
       </fieldset>
 
+      <!-- La trampa (14-dic-2026, revisión de código): sin nombre ni etiqueta de contacto. Con «telefono» y «Teléfono»,
+           el autorrelleno del navegador podía llenarla y el Worker tiraba la solicitud diciendo «enviada». -->
       <div class="trampa" aria-hidden="true">
-        <label for="s-telefono">Telefone</label>
-        <input type="text" id="s-telefono" name="telefono" tabindex="-1" autocomplete="off">
+        <label for="s-kkx">kkx</label>
+        <input type="text" id="s-kkx" name="kkx" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true">
       </div>
 
       <div class="acepto">
@@ -509,7 +511,7 @@ article a.leer, article .resultado a { text-decoration: none; border-bottom: 1px
       nombre: $("s-nombre").value.trim(), correo: $("s-correo").value.trim(), centro: $("s-centro").value.trim(),
       web: $("s-web").value.trim(), alumnos: Number($("s-alumnos").value), inicio: $("s-inicio").value, fin: $("s-fin").value,
       descripcion: $("s-descripcion").value.trim(), privacidad: $("s-privacidad").checked, idioma: idioma,
-      telefono: $("s-telefono").value, espera: Math.round((Date.now() - abierto) / 1000)
+      telefono: $("s-kkx").value, espera: Math.round((Date.now() - abierto) / 1000)
     };
     fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, d: d }; }); })
